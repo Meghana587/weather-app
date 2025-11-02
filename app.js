@@ -1,4 +1,4 @@
-// ==== ELEMENT REFERENCES ====
+
 const searchForm = document.getElementById('searchForm');
 const cityInput = document.getElementById('cityInput');
 const result = document.getElementById('result');
@@ -12,7 +12,7 @@ const msg = document.getElementById('msg');
 const geoBtn = document.getElementById('geoBtn');
 
 
-// ==== UTILITY FUNCTIONS ====
+
 function showMessage(text, isError = true) {
   msg.textContent = text;
   msg.style.color = isError ? '#b91c1c' : '#0b6623';
@@ -24,9 +24,7 @@ function showResultSection() {
   result.classList.remove('hidden');
 }
 
-// ==== FETCH HELPERS ====
 
-// Convert city name -> coordinates via OpenStreetMap Nominatim API
 async function getCoordsByCity(city) {
   const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(city)}&limit=1`;
   const res = await fetch(url, { headers: { 'User-Agent': 'weather-app-demo' } });
@@ -36,7 +34,7 @@ async function getCoordsByCity(city) {
   return { lat: data[0].lat, lon: data[0].lon, name: data[0].display_name };
 }
 
-// Fetch weather data from Open-Meteo using coordinates
+
 async function getWeatherByCoords(lat, lon) {
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
   const res = await fetch(url);
@@ -45,7 +43,7 @@ async function getWeatherByCoords(lat, lon) {
   return data.current_weather;
 }
 
-// Optional: get location name from reverse geocoding (lat/lon -> city)
+
 async function getCityNameByCoords(lat, lon) {
   const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
   const res = await fetch(url, { headers: { 'User-Agent': 'weather-app-demo' } });
@@ -55,7 +53,7 @@ async function getCityNameByCoords(lat, lon) {
 }
 
 
-// ==== RENDER FUNCTION ====
+
 function renderWeather(info) {
   const { name, weather } = info;
   const temp = weather.temperature;
@@ -66,7 +64,7 @@ function renderWeather(info) {
   tempValue.textContent = Math.round(temp);
   wind.textContent = windspeed;
 
-  // crude mapping of Open-Meteo weather codes to descriptions/icons
+  
   const weatherMap = {
     0: ['Clear sky', '☀️'],
     1: ['Mainly clear', '🌤️'],
@@ -90,19 +88,15 @@ function renderWeather(info) {
 
   const [description, emoji] = weatherMap[weathercode] || ['Unknown', '❔'];
   desc.textContent = description;
-  icon.src = ''; // no external icons; using emoji
+  icon.src = ''; 
   icon.alt = description;
   icon.style.display = 'none';
   desc.textContent = `${emoji} ${description}`;
-  humidity.textContent = '--'; // Open-Meteo doesn't provide humidity in current_weather
+  humidity.textContent = '--'; 
 
   showResultSection();
 }
 
-
-// ==== EVENT HANDLERS ====
-
-// Handle city search
 searchForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const city = cityInput.value.trim();
@@ -120,7 +114,7 @@ searchForm.addEventListener('submit', async (e) => {
   }
 });
 
-// Handle geolocation
+
 geoBtn.addEventListener('click', async () => {
   clearMessage();
   if (!navigator.geolocation) {
@@ -145,7 +139,7 @@ geoBtn.addEventListener('click', async () => {
   });
 });
 
-// Auto-load last searched city
+
 window.addEventListener('DOMContentLoaded', async () => {
   const last = localStorage.getItem('lastCity');
   if (last) {
